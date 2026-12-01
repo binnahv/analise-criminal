@@ -178,35 +178,6 @@ class SecurityManager:
                 return True
         return False
 
-class LGPDCompliance:
-    """Classe para conformidade com LGPD"""
-
-    @staticmethod
-    def anonymize_data(df: pd.DataFrame, sensitive_columns: list[str]) -> pd.DataFrame:
-        """Anonimiza dados sensíveis"""
-        df_anon = df.copy()
-        for col in sensitive_columns:
-            if col in df_anon.columns:
-                # Substituir por hash ou código genérico
-                df_anon[col] = df_anon[col].apply(
-                    lambda x: hashlib.md5(str(x).encode()).hexdigest()[:8] if pd.notna(x) else x
-                )
-        return df_anon
-
-    @staticmethod
-    def get_data_retention_policy() -> dict[str, str]:
-        """Retorna política de retenção de dados"""
-        return {
-            'retention_period': '5 anos',
-            'description': 'Dados criminais são mantidos por 5 anos conforme legislação',
-            'deletion_policy': 'Dados são automaticamente anonimizados após o período'
-        }
-
-    @staticmethod
-    def log_data_access(user: str, data_type: str, action: str) -> None:
-        """Registra acesso aos dados para auditoria"""
-        logging.info(f"LGPD - Usuário: {user}, Dados: {data_type}, Ação: {action}")
-
 class DataValidator:
     """Validador de dados para garantir qualidade e consistência"""
 

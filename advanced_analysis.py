@@ -14,7 +14,7 @@ from sklearn.model_selection import train_test_split, cross_val_score
 from sklearn.metrics import silhouette_score, classification_report
 import xgboost as xgb
 import lightgbm as lgb
-from security_utils import SecurityManager, LGPDCompliance, DataValidator
+from security_utils import SecurityManager, DataValidator
 import warnings
 warnings.filterwarnings('ignore')
 
@@ -24,7 +24,6 @@ class AdvancedCriminalAnalysis:
     def __init__(self, data_path: str) -> None:
         self.data_path = data_path
         self.security_manager = SecurityManager()
-        self.lgpd = LGPDCompliance()
         self.validator = DataValidator()
         self.scaler = StandardScaler()
         self.label_encoders = {}

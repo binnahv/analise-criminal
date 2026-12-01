@@ -16,7 +16,7 @@ from streamlit_folium import st_folium
 
 from advanced_analysis import run_full_analysis
 from map_utils import new_folium_map
-from security_utils import (DataValidator, LGPDCompliance, SecurityManager, show_lgpd_notice,
+from security_utils import (DataValidator, SecurityManager, show_lgpd_notice,
                             show_model_limitations)
 from ui import format_number, has_constant_hour, set_page_language_pt, show_metric
 from dashboard_tabs import (
@@ -110,7 +110,6 @@ class CriminalDashboard:
     def __init__(self):
         self.security_manager = SecurityManager()
         self.security_manager.ensure_default_user()  # cria o admin (e mostra a senha no terminal) na 1ª execução
-        self.lgpd = LGPDCompliance()
         self.validator = DataValidator()
 
     def authenticate(self):
